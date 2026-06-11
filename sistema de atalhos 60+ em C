@@ -1,0 +1,169 @@
+/*programa aed de cadastro de usuario e de atalhos para individuos 60+;
+Regras involvidas nesse trabalho AED: 
+
+ 1-Deve ser em linguagem C ou Java
+ 2-deve ser pro público 60+ (60 anos? 60 reais? especificar)
+ 3-deve ser entregue o vídeo do programa funcionando e uma versão funcional até dia 06/06
+ 4-dia 15/06 é a apresentação
+ 5-isso vale 8 presença
+*/
+#include <stdio.h>
+#include <string.h>
+
+int atalho[10]={11,11,11,11,11,11,11,11,11,11},op; // Inicializa o array de atalhos como disponível (valor 11)
+char destino[10][10];
+
+int cadastro_usuario(void){//ferramenta de cadastro de usuario
+    //to entediado
+    char nome[50],senhaAt[10];
+    int idade;
+    printf("Digite o nome do usuário: \n");//leitura do nome para o novo usuário
+     scanf("%49s", nome);
+      printf("Digite a idade do usuário: \n");//leritura da idade para o novo usuário
+       scanf("%d", &idade);
+        if (idade >= 60){//vamos ver se esse usuario é velho
+         printf("Senha(10 digitos max): \n");
+          scanf("%49s", senhaAt);//cadastro de senha atual
+                printf("Usuário cadastrado com sucesso! \n");
+            } else {
+                printf("Desculpe, apenas usuários com 60 anos ou mais podem ser cadastrados. \n");//no caso de não ser velho, manda embora
+            }//Gabriel menezes e Gustavo menezes
+    return idade;
+}
+int cadastro_atalho(void){//feeramenta de cadastro de atalho
+    //por que q eu estou escrevendo isso aqui? ninguem vai ver isso
+    int nespaco,i=0,AD=0;
+     printf("Digite o espaço do atalho: \n");
+      scanf("%d", &nespaco);
+        while(i<10){
+            if(nespaco > 10 || nespaco < 0){
+                printf("Espaco invalido, tente novamente...\n ");
+                 scanf("%d",&nespaco);
+            }
+              if (atalho[i] != 11 || AD == 1){ // Verifica se o atalho está disponível
+                 printf("Digite o destino do atalho: \n");
+                  scanf("%s", destino[i]);//leitura do destino no atalho naquela posição da matriz
+                    atalho[i] = nespaco; // Marca o atalho como ocupado com o número do espaço
+                      printf("Atalho cadastrado com sucesso! \n");
+                      break;
+            } else {
+                 printf("Desculpe, este atalho já está ocupado. Por favor, escolha outro espaço. \n");
+                   while((op != 1) && (op != 0)){//enquanto op for diferente de 1 e 0 não vai continuar
+                    printf("Opção inexistente. Deseja tentar novamente? (1/0) \n");
+                     scanf(" %c", &op);//reeleitura de opção
+                      if(op == 0){//0 é igual ao não
+                         printf("Saindo do cadastro de atalhos... \n");
+                         }
+                        else if(op == 1){//1 é igual a não
+                         printf("Digite o espaço do atalho(de 1 a 10): \n");  
+                          scanf("%d", &nespaco);//leitura da posição do atalho
+                           nespaco--;
+                            while((nespaco < 0 || nespaco > 9) || (atalho[nespaco] != 11)){
+                              printf("Número de espaço inválido. Por favor, escolha um número entre 0 e 9. \n");
+                               scanf("%d", &nespaco);//reeleitura de posições
+                    }
+                    break;
+                }
+                else {
+                    printf("Opção inválida. Por favor, escolha 1 para sim ou 0 para não. \n");//se não for valido vaza
+                }
+            }
+        }
+        i++;
+     }
+     //feito por mim Gabriel Menezes e meu irmão Gustavo Menezes
+}
+int confirmar_usuario(void){//ferramentas pra confirmar o usuario
+    //introdução de variáveis para a ferramenta de confirmação de usuário existente
+    int i,AD;
+    char usuario[50],nome[50],senha[10],senhaAt[10],ADMIN[10]={"GabrielSUS"},SenhaADMIN[10]={"GenexPudim"};
+     printf("Digite o nome do usuário para confirmação: \n");
+      scanf("%s", usuario);
+      if(strcmp(ADMIN,usuario) == 0){
+        printf("Bem vindo Administrador\n");
+        AD++;
+      }
+       if(strcmp(usuario, nome) == 1){//verificação de caracteres do nome do usuario
+         printf("Nenhum usuário encontrado. Por favor, cadastre um novo usuário. \n");
+          cadastro_usuario();
+        } else {
+             printf("Senha(10 digitos max): \n");
+              scanf("%s", &senha);
+               if(strcmp(senhaAt,senha) == 1){
+                printf("Usuario confirmado com sucesso");
+               } else
+               if(strcmp(SenhaADMIN,senha) == 1){//comparando se a senha existente é a mesma da colocada
+                 printf("Usuário de autoriedade confirmado com sucesso! \n");
+                }else {
+                 i=0;
+                 while(i!=1){
+                     printf("Senha incorreta. Por favor, tente novamente. \n");
+                      scanf("%s", &senha);
+                         if((strcmp(senha, senhaAt) == 0)||(strcmp(senha,SenhaADMIN) == 0)){//verificação dentre a senha inserida e a senha já existente 
+                             printf("Usuário confirmado com sucesso! \n");
+                              i=1;//i é considerado como verdadeiro se isso for o caso
+                            } else {
+                                  printf("Senha incorreta. Por favor, tente novamente. \n");//se não for, vai embora de novo
+                                }
+                    }
+                }    
+            }//feito por Gabriel Menezes
+}
+int existente_atalho(void){//ferramenta secundaria para verificação de atalho existente
+    //introduções de variaveis para essa ferramenta de acesso a atalhos já existentes
+    int atalho[10],op,ValorEspaco,i;
+    char destino[10][10];
+     printf("Digite o número do espaço do atalho que deseja acessar(1 a 10): \n");
+      scanf("%d", &ValorEspaco);
+          while(i<10){
+              if(ValorEspaco == atalho[i]){
+                  printf("Acessando atalho %d...",atalho[i]);
+                  printf("Acessando: %s...",destino[10][i]);
+                } else {
+                     printf("Desculpe, este atalho não está cadastrado. Por favor, escolha outro espaço. \n");
+                        scanf("%d", &ValorEspaco);//reeleitura de NomeEspaco se estiver errado
+                          i--;//reduz o valor de i em -1 pra repetir, improviso mas funciona
+                }
+             i++;//adiciona mais 1 pro i no final
+            }
+}
+int main(void){//programa principal
+    int opcao,i;
+    int atalho[10];
+    char usuario[50],ADMIN[10];
+    //introduzindo esse programa gigantesco
+        printf("=== Bem-vindo ao programa de cadastro de usuarios e atalhos para individuos 60+ === \n");
+            printf("Este programa permite que voce cadastre usuarios com 60 anos ou mais e crie atalhos personalizados para facilitar o acesso a recursos importantes. \n");
+               printf("Vamos comecar! \n");
+                  printf("Gostaria de cadastrar um novo usuario ou entrar em um ja existente? \n 1. Quero cadastrar um novo usuario  \n 2.ja tenho um usuario \n");//visualizador de opção para serem usadas
+                   scanf("%d", &opcao);//leitura de opções
+                      if (opcao == 1){//verificação de opções baseadas na variavel opcao
+                                 cadastro_usuario();//ferramenta para cadastro de novo usuario
+                                   } else  if(opcao == 2){
+                                           confirmar_usuario();//ferramenta de entrada de usuario existente
+                                              printf("Escolha uma opção: \n  1 - acessar atalho existente \n  2 - Cadastrar atalho \n   3 - Sair \n");//escolhas disponiveis
+                                                 scanf("%d", &opcao);
+                                                   switch (opcao){//considerando as opções para os atalhos
+                                                       case 1:
+                                                          existente_atalho();//ferramenta para acesso de atalhos já existentes
+                                                         break;
+                                                       case 2:
+                                                          cadastro_atalho();//ferramentas de cadastro de atalhos personalizados
+                                                          break;
+                                                       case 3:
+                                                           printf("Saindo do programa... \n");//no caso de escolha da opção 3, o programa se encerra
+                                                            break;
+                                                       default:
+                                                            printf("Opção inválida. \n");//caso seja digitada uma opção diferente de 1,2 ou 3, o programa vai exibir uma mensagem de erro e acabar
+                                                            break;
+                                                    }
+                                         }
+    printf("Obrigado por usar o programa de cadastro de usuários e atalhos para indivíduos 60+. \n");//finalização de programa após a escolha e uso das ferramentas ( se usadas)
+      printf("===Fim do programa=== \n");
+        return 0;
+ }//fim do programa
+//passei uma hora fazendo a identação pra dair saber que tinha extensão pra "embelezar" 
+//o modelo de produção sera com base em modelos de atualização (versões de 1.0.0 que seria o lançamento e versões futuras como 1.1.5 com mais extensões e funções)
+
+//já parou pra pensar que esse AED nem vale esse tanto de esforço pra mim? eu já não sou de faltar e ele so vale pontos de presença
+
